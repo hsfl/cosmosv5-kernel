@@ -207,6 +207,10 @@ enum NODE_FLAG : uint16_t
 #define EVENT_FLAG_UMBRA			0x800000
 //! Event in Umbra
 #define EVENT_FLAG_ASCENDING			0x1000000
+//! Event while Earth is in view (same value as cosmos-core)
+#define EVENT_FLAG_EARTH			0x2000000
+//! Event while the Moon blocks the Earth (same value as cosmos-core)
+#define EVENT_FLAG_MOON			0x4000000
 //! @}
 
 //! \ingroup cosmos_defs

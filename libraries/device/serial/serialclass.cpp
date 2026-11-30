@@ -30,6 +30,7 @@
 // TODO: rename to serial.cpp only
 #include "support/configCosmos.h"
 #include "device/serial/serialclass.h"
+#include "support/timelib.h"
 
 namespace Cosmos {
 
@@ -728,9 +729,9 @@ namespace Cosmos {
         // Windows seem to have trouble with anything shorter than 1/100 second (we should explore this)
         // Unix is set to sleep just a little longer than it would take to send a character (could be shorter?)
 #ifdef COSMOS_WIN_OS
-        secondsleep(0.010);
+        Support::secondsleep(0.010);
 #else
-//        secondsleep(10. / baud - et.split());
+//        Support::secondsleep(10. / baud - et.split());
 #endif
         //
 
@@ -1135,7 +1136,7 @@ namespace Cosmos {
             {
                 error = result;
             }
-            secondsleep(rictimeout < 1. ? rictimeout/10. : .1);
+            Support::secondsleep(rictimeout < 1. ? rictimeout/10. : .1);
         } while (error == SERIAL_ERROR_TIMEOUT && et.split() < rictimeout);
 #else
         ElapsedTime et;
@@ -1220,7 +1221,7 @@ namespace Cosmos {
             {
                 error = result;
             }
-            secondsleep(rictimeout < 1. ? rictimeout/10. : .1);
+            Support::secondsleep(rictimeout < 1. ? rictimeout/10. : .1);
         } while (error == SERIAL_ERROR_TIMEOUT && et.split() < rictimeout);
 #else
         ElapsedTime et;

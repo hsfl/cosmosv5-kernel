@@ -50,7 +50,7 @@ namespace Cosmos {
     {
         if (i2csem == nullptr)
         {
-            i2csem = sem_open("/i2csem", O_CREAT, 00777);
+            i2csem = sem_open("/i2csem", O_CREAT, 00777, 0); // O_CREAT requires the initial value; posted to 1 below
             if (i2csem == SEM_FAILED)
             {
                 i2csem = nullptr;

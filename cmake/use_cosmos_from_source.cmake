@@ -18,6 +18,12 @@ elseif(MSVC)
     add_compile_options(/bigobj)
 endif()
 
+# Winsock and IP helper: used from kernel (serial) up through agent (network, agent, gige).
+# Every COSMOS library links ${COSMOS_LIBS}, so programs and tools get them transitively.
+if(WIN32)
+    list(APPEND COSMOS_LIBS ws2_32 iphlpapi)
+endif()
+
 # Build json11 from kernel's bundled copy.
 # json11 has been removed from thirdparty; kernel is now the canonical source.
 add_subdirectory(${COSMOS_SOURCE_KERNEL}/libraries/json11 ${CMAKE_BINARY_DIR}/kernel/libraries/json11)

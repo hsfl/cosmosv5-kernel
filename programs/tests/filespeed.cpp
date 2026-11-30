@@ -7,6 +7,12 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <sys/time.h>
+#include <stdint.h>
+
+#ifndef O_SYNC
+#define O_SYNC 0  /* not available (e.g. Windows): writes are not synchronous */
+#define FILESPEED_NO_O_SYNC
+#endif
 
 /* Buffer large enough for any block size we'll test.
    Must be aligned for O_DIRECT (which requires sector-aligned memory). */
@@ -69,8 +75,8 @@ int main(int argc, char *argv[])
     long limit_u = test_secs * 1000000L;
 
     /* Align buffer to direct_block boundary for O_DIRECT */
-    char *buffer = (char *)(((unsigned long)raw_buf + direct_block - 1)
-                            & ~((unsigned long)(direct_block - 1)));
+    char *buffer = (char *)(((uintptr_t)raw_buf + direct_block - 1)
+                            & ~((uintptr_t)(direct_block - 1)));
 
     /* Fill buffer with known pattern */
     for (long i = 0; i < BUF_SIZE; i++)
@@ -86,6 +92,10 @@ int main(int argc, char *argv[])
 #endif
     }
 
+#ifdef FILESPEED_NO_O_SYNC
+    if (!use_direct)
+        fprintf(stderr, "Warning: O_SYNC not available on this platform; writes may be cached\n");
+#endif
     printf("Test duration : %ld second%s per block size\n",
            test_secs, test_secs == 1 ? "" : "s");
     printf("I/O mode      : %s\n",
